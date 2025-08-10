@@ -147,7 +147,7 @@ namespace 简易串口助手
 
         private void btn_clr_rx_Click(object sender, EventArgs e)
         {
-            this.btn_clr_rx.Text = "";
+            this.tBox_tx.Text = "";
         }
 
         private void tBox_tx_TextChanged(object sender, EventArgs e)
