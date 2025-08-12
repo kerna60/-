@@ -1,7 +1,5 @@
-using System;
 using System.IO.Ports;
 using System.Text;
-using System.Threading;
 namespace 简易串口助手
 {
     public partial class Form1 : Form
@@ -76,12 +74,12 @@ namespace 简易串口助手
 
             serialPorts.Read(buffer, 0, bytesToRead);
 
-            if (this.radioBtn_str.Checked)
+            if (this.str_tx.Checked)
             {
                 string receivedData = Encoding.Default.GetString(buffer);
                 Control.CheckForIllegalCrossThreadCalls = false;
 
-                if (line_wrap.Checked)
+                if (line_wrap_tx.Checked)
                 {
                     this.tBox_tx.Text += receivedData + "\r\n";
                 }
@@ -90,9 +88,9 @@ namespace 简易串口助手
                     this.tBox_tx.Text += receivedData;
                 }
             }
-            else if (this.radioBtn_16hex.Checked)
+            else if (this.hex_tx.Checked)
             {
-                if (line_wrap.Checked)
+                if (line_wrap_tx.Checked)
                 {
                     this.Invoke(new MethodInvoker(() =>
                     {
@@ -114,14 +112,14 @@ namespace 简易串口助手
             }
         }
 
-        private string byteTohexstr(byte[] buffer)
+        private string byteTohexstr(byte[] buffer) //将字节数组转换为16进制字符串
         {
             string str = "";
             if (buffer.Length > 0)
             {
                 for (int i = 0; i < buffer.Length; i++)
                 {
-                    str += buffer[i].ToString("X2") + " ";
+                    str += buffer[i].ToString("X2") + " "; //将每个字节转换为两位的16进制字符串，并添加空格
                 }
             }
             return str;
@@ -145,7 +143,7 @@ namespace 简易串口助手
             return bytes;
         }
 
-        private void btn_clr_rx_Click(object sender, EventArgs e)
+        private void btn_clr_rx_Click(object sender, EventArgs e) //清空接受区域内容文本
         {
             this.tBox_tx.Text = "";
         }
@@ -178,22 +176,47 @@ namespace 简易串口助手
         {
             try
             {
-                if (radioBtn_16hex.Checked)
+                if (hex_tx.Checked) //如果选择了16进制发送
                 {
-                    byte[] dataToSend = strTohexByte(this.tBox_rx.Text);
-                    serialPorts.Write(dataToSend, 0, dataToSend.Length);
+                    byte[] dataToSend = strTohexByte(this.tBox_rx.Text); //将输入的16进制字符串转换为字节数组
+                    serialPorts.Write(dataToSend, 0, dataToSend.Length); //发送数据
                 }
-                else if (radioBtn_str.Checked)
+                else if (str_tx.Checked) //如果选择了字符串发送
                 {
-                    byte[] SendBuf = new byte[1024 * 1024];
-                    SendBuf = Encoding.Default.GetBytes(this.tBox_rx.Text);
-                    serialPorts.Write(SendBuf, 0, SendBuf.Length);
+                    byte[] SendBuf = new byte[1024 * 1024]; //定义发送缓冲区
+                    SendBuf = Encoding.Default.GetBytes(this.tBox_rx.Text); //将字符串转换为字节数组
+                    serialPorts.Write(SendBuf, 0, SendBuf.Length); //发送数据
                 }
             }
-            catch (Exception ex)
+            catch (Exception ex) //捕获异常
             {
                 MessageBox.Show($"发送数据时发生错误: {ex.Message}");
             }
+        }
+
+        private void line_wrap_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void str_tx_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void str_rx_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void hex_rx_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void line_wrap_rx_CheckedChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
